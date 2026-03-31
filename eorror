@@ -1,0 +1,172 @@
+.venv) PS C:\Users\BM354VJ\OneDrive - EY\Desktop\new1> python azure_rag_setup.py
+
+════════════════════════════════════════════════════════════
+  Azure AI Search — Commerce RAG Index Setup
+════════════════════════════════════════════════════════════
+
+14:34:29 [INFO] Azure OpenAI client initialised for embeddings
+14:34:29 [INFO] Loaded 26 entries from commerce_knowledge_base.json  [version: 1.0]
+14:34:29 [INFO] Total entries: 26  (26 from commerce_knowledge_base.json + 0 extra)
+14:34:29 [INFO] ━━ Step 1: Creating index 'commerce-schema-index' ━━
+14:34:29 [INFO]   Vector search enabled (dimensions=1536)
+14:34:29 [INFO] Request URL: 'https://datamodelling.search.windows.net/indexes?api-version=REDACTED'
+Request method: 'POST'
+Request headers:
+    'Content-Type': 'application/json'
+    'Content-Length': '2291'
+    'api-key': 'REDACTED'
+    'Accept': 'application/json;odata.metadata=minimal'
+    'x-ms-client-request-id': '9fed2f5b-2ce0-11f1-ad80-d8569a35e293'
+    'User-Agent': 'azsdk-python-search-documents/11.6.0 Python/3.14.2 (Windows-11-10.0.26100-SP0)'
+A body is sent with the request
+14:34:31 [INFO] Response status: 400
+Response headers:
+    'Cache-Control': 'no-cache,no-store'
+    'Pragma': 'no-cache'
+    'Content-Length': '260'
+    'Content-Type': 'application/json; charset=utf-8'
+    'Content-Language': 'REDACTED'
+    'Expires': '-1'
+    'request-id': '9fed2f5b-2ce0-11f1-ad80-d8569a35e293'
+    'elapsed-time': 'REDACTED'
+    'Strict-Transport-Security': 'REDACTED'
+    'Date': 'Tue, 31 Mar 2026 09:04:30 GMT'
+14:34:31 [WARNING]   ⚠  Index already exists — deleting and recreating
+14:34:31 [INFO] Request URL: 'https://datamodelling.search.windows.net/indexes('commerce-schema-index')?api-version=REDACTED'
+Request method: 'DELETE'
+Request headers:
+    'api-key': 'REDACTED'
+    'Accept': 'application/json;odata.metadata=minimal'
+    'x-ms-client-request-id': 'a0fe9cca-2ce0-11f1-ab6b-d8569a35e293'
+    'User-Agent': 'azsdk-python-search-documents/11.6.0 Python/3.14.2 (Windows-11-10.0.26100-SP0)'
+No body was attached to the request
+14:34:31 [INFO] Response status: 204
+Response headers:
+    'Strict-Transport-Security': 'REDACTED'
+    'Preference-Applied': 'REDACTED'
+    'request-id': 'a0fe9cca-2ce0-11f1-ab6b-d8569a35e293'
+    'elapsed-time': 'REDACTED'
+    'Date': 'Tue, 31 Mar 2026 09:04:30 GMT'
+14:34:31 [INFO]   ✓ Old index deleted
+14:34:34 [INFO] Request URL: 'https://datamodelling.search.windows.net/indexes?api-version=REDACTED'
+Request method: 'POST'
+Request headers:
+    'Content-Type': 'application/json'
+    'Content-Length': '2291'
+    'api-key': 'REDACTED'
+    'Accept': 'application/json;odata.metadata=minimal'
+    'x-ms-client-request-id': 'a30c2d3b-2ce0-11f1-ae9d-d8569a35e293'
+    'User-Agent': 'azsdk-python-search-documents/11.6.0 Python/3.14.2 (Windows-11-10.0.26100-SP0)'
+A body is sent with the request
+14:34:35 [INFO] Response status: 201
+Response headers:
+    'Transfer-Encoding': 'chunked'
+    'Content-Type': 'application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8'
+    'ETag': '"0x8DE8F04877F8799"'
+    'Location': 'REDACTED'
+    'Strict-Transport-Security': 'REDACTED'
+    'Preference-Applied': 'REDACTED'
+    'OData-Version': 'REDACTED'
+    'request-id': 'a30c2d3b-2ce0-11f1-ae9d-d8569a35e293'
+    'elapsed-time': 'REDACTED'
+    'Date': 'Tue, 31 Mar 2026 09:04:34 GMT'
+14:34:35 [INFO]   ✓ Index recreated successfully
+14:34:37 [INFO] ━━ Step 2: Preparing 26 documents ━━
+  Preparing:   0%|                                                                                                                                | 0/26 [00:00<?, ?doc/s]14:34:39 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:   4%|████▌                                                                                                                   | 1/26 [00:02<01:01,  2.44s/doc]14:34:40 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:   8%|█████████▏                                                                                                              | 2/26 [00:02<00:28,  1.20s/doc]14:34:40 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  12%|█████████████▊                                                                                                          | 3/26 [00:03<00:18,  1.26doc/s]14:34:42 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  15%|██████████████████▍                                                                                                     | 4/26 [00:04<00:24,  1.11s/doc]14:34:44 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  19%|███████████████████████                                                                                                 | 5/26 [00:07<00:34,  1.64s/doc]14:34:45 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  23%|███████████████████████████▋                                                                                            | 6/26 [00:08<00:27,  1.35s/doc]14:34:46 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  27%|████████████████████████████████▎                                                                                       | 7/26 [00:08<00:21,  1.12s/doc]14:34:46 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  31%|████████████████████████████████████▉                                                                                   | 8/26 [00:09<00:16,  1.06doc/s]14:34:46 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  35%|█████████████████████████████████████████▌                                                                              | 9/26 [00:09<00:12,  1.31doc/s]14:34:47 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  38%|█████████████████████████████████████████████▊                                                                         | 10/26 [00:10<00:11,  1.40doc/s]14:34:49 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  42%|██████████████████████████████████████████████████▎                                                                    | 11/26 [00:12<00:17,  1.18s/doc]14:34:50 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  46%|██████████████████████████████████████████████████████▉                                                                | 12/26 [00:12<00:12,  1.08doc/s]14:34:50 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  50%|███████████████████████████████████████████████████████████▌                                                           | 13/26 [00:13<00:09,  1.33doc/s]14:34:50 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  54%|████████████████████████████████████████████████████████████████                                                       | 14/26 [00:13<00:07,  1.61doc/s]14:34:51 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  58%|████████████████████████████████████████████████████████████████████▋                                                  | 15/26 [00:14<00:08,  1.33doc/s]14:34:52 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  62%|█████████████████████████████████████████████████████████████████████████▏                                             | 16/26 [00:14<00:06,  1.52doc/s]14:34:52 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  65%|█████████████████████████████████████████████████████████████████████████████▊                                         | 17/26 [00:15<00:05,  1.76doc/s]14:34:53 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  69%|██████████████████████████████████████████████████████████████████████████████████▍                                    | 18/26 [00:15<00:04,  1.71doc/s]14:34:53 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  73%|██████████████████████████████████████████████████████████████████████████████████████▉                                | 19/26 [00:16<00:03,  1.84doc/s]14:34:54 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  77%|███████████████████████████████████████████████████████████████████████████████████████████▌                           | 20/26 [00:16<00:02,  2.03doc/s]14:34:54 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  81%|████████████████████████████████████████████████████████████████████████████████████████████████                       | 21/26 [00:17<00:02,  2.09doc/s]14:34:54 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  85%|████████████████████████████████████████████████████████████████████████████████████████████████████▋                  | 22/26 [00:17<00:01,  2.27doc/s]14:34:55 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  88%|█████████████████████████████████████████████████████████████████████████████████████████████████████████▎             | 23/26 [00:17<00:01,  2.52doc/s]14:34:55 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  92%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████▊         | 24/26 [00:18<00:00,  2.67doc/s]14:34:55 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing:  96%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████▍    | 25/26 [00:18<00:00,  2.82doc/s]14:34:56 [INFO] HTTP Request: POST https://agenticaimodelling.cognitiveservices.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01 "HTTP/1.1 200 OK"
+  Preparing: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 26/26 [00:18<00:00,  1.38doc/s] 
+14:34:56 [INFO]   ✓ 26 documents prepared
+14:34:56 [INFO] ━━ Step 3: Uploading 26 documents (batch_size=50) ━━
+14:34:56 [INFO] Request URL: 'https://datamodelling.search.windows.net/indexes('commerce-schema-index')/docs/search.index?api-version=REDACTED'
+Request method: 'POST'
+Request headers:
+    'Content-Type': 'application/json'
+    'Content-Length': '913146'
+    'api-key': 'REDACTED'
+    'Accept': 'application/json;odata.metadata=none'
+    'x-ms-client-request-id': 'affcd7eb-2ce0-11f1-9788-d8569a35e293'
+    'User-Agent': 'azsdk-python-search-documents/11.6.0 Python/3.14.2 (Windows-11-10.0.26100-SP0)'
+A body is sent with the request
+Traceback (most recent call last):
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\new1\azure_rag_setup.py", line 494, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\new1\azure_rag_setup.py", line 479, in main
+    upload_documents(search_client, documents)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\new1\azure_rag_setup.py", line 331, in upload_documents
+    result = search_client.upload_documents(documents=batch)
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\search\documents\_search_client.py", line 578, in upload_documents
+    results = self.index_documents(batch, **kwargs)
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\core\tracing\decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\search\documents\_search_client.py", line 685, in index_documents
+    return self._index_documents_actions(actions=batch.actions, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\search\documents\_search_client.py", line 695, in _index_documents_actions
+    batch_response = self._client.documents.index(
+        batch=batch, error_map=error_map, **kwargs
+    )
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\core\tracing\decorator.py", line 119, in wrapper_use_tracer
+    return func(*args, **kwargs)
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\search\documents\_generated\operations\_documents_operations.py", line 1441, in index
+    self._client._pipeline.run(  # pylint: disable=protected-access
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        _request, stream=_stream, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\core\pipeline\_base.py", line 242, in run
+    return first_node.send(pipeline_request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\core\pipeline\_base.py", line 98, in send
+    response = self.next.send(request)
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\core\pipeline\_base.py", line 98, in send
+    response = self.next.send(request)
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\core\pipeline\_base.py", line 98, in send
+    response = self.next.send(request)
+  [Previous line repeated 2 more times]
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\core\pipeline\policies\_redirect.py", line 205, in send
+    response = self.next.send(request)
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\core\pipeline\policies\_retry.py", line 567, in send
+    raise err
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\core\pipeline\policies\_retry.py", line 545, in send
+    response = self.next.send(request)
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\core\pipeline\_base.py", line 98, in send
+    response = self.next.send(request)
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\core\pipeline\_base.py", line 98, in send
+    response = self.next.send(request)
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\core\pipeline\_base.py", line 98, in send
+    response = self.next.send(request)
+  [Previous line repeated 2 more times]
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\core\pipeline\_base.py", line 130, in send
+    self._sender.send(request.http_request, **request.context.options),
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BM354VJ\OneDrive - EY\Desktop\.venv\Lib\site-packages\azure\core\pipeline\transport\_requests_basic.py", line 422, in send
+    raise error
+azure.core.exceptions.ServiceResponseError: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+(.venv) PS C:\Users\BM354VJ\OneDrive - EY\Desktop\new1> 
